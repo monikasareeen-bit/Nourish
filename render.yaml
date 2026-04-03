@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nourish-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+    startCommand: gunicorn nourish_backend.wsgi:application
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "nourish-api.onrender.com"
+      - key: GROQ_API_KEY
+        sync: false
